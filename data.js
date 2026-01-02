@@ -68,4 +68,4 @@ const trips = [
 const bookings = [];
 
 module.exports = { buses, trips, bookings };
-    res.json({ message: "Booking successful", bookingId: booking.bookingId });
+  
