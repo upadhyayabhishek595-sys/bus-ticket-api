@@ -22,8 +22,7 @@ app.get("/", (req, res) => {
  * WHATSAPP WEBHOOK
  * ===============================
  */
-
-const userState = {}; // POC only (memory based)
+const userState = {}; // POC only (memory-based)
 
 app.post("/whatsapp/webhook", (req, res) => {
   console.log("🔥🔥🔥 WEBHOOK HIT 🔥🔥🔥");
@@ -37,9 +36,7 @@ app.post("/whatsapp/webhook", (req, res) => {
     return res.send(`<Response><Message>Invalid request</Message></Response>`);
   }
 
-  if (!userState[from]) {
-    userState[from] = { step: "ASK_FROM" };
-  }
+  if (!userState[from]) userState[from] = { step: "ASK_FROM" };
 
   let reply = "";
 
@@ -127,7 +124,6 @@ app.post("/whatsapp/webhook", (req, res) => {
  * REST APIs
  * ===============================
  */
-
 app.get("/api/buses", (req, res) => {
   const { from, to, date } = req.query;
 
@@ -184,6 +180,13 @@ app.post("/api/book", (req, res) => {
   res.status(201).json({ message: "Booking confirmed", booking });
 });
 
-app.listen(3000, () => {
-  console.log("🔥 Server running on port 3000");
+/**
+ * ===============================
+ * SERVER LISTEN
+ * ===============================
+ */
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("🔥 Server running on port", PORT);
 });
